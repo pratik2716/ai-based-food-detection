@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Based Food & Kolhapuri Vegetable Detection{% endblock %}</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('welcome') }}" class="nav-brand">
+                <i class="fa-solid fa-pepper-hot nav-brand-icon"></i>
+                <span>NutriVision <span style="color: var(--primary);">AI</span> <small style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">(Food & Vegetable Scanner)</small></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('welcome') }}" class="nav-link {% if request.endpoint == 'welcome' %}active{% endif %}"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="{{ url_for('home') }}" class="nav-link {% if request.endpoint == 'home' %}active{% endif %}"><i class="fa-solid fa-camera"></i> Scan / Detect</a></li>
+                <li><a href="{{ url_for('foods_guide') }}" class="nav-link {% if request.endpoint == 'foods_guide' %}active{% endif %}"><i class="fa-solid fa-carrot"></i> Food Guide</a></li>
+                <li><a href="{{ url_for('home') }}" class="nav-cta"><i class="fa-solid fa-wand-magic-sparkles"></i> Start Scan</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Flash Messages Banner -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">
+                        <i class="fa-solid {% if category == 'error' %}fa-triangle-exclamation{% elif category == 'success' %}fa-circle-check{% else %}fa-circle-info{% endif %}"></i>
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Dynamic Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div>
+                    <div class="footer-brand"><i class="fa-solid fa-seedling" style="color: var(--secondary);"></i> NutriVision AI &bull; Food & Kolhapuri Vegetable Detection System</div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem; max-width: 550px;">
+                        AI Based Food & Farm Vegetable Detection System. Detects rural Kolhapuri farm vegetables and authentic Indian dishes with automated high-sensitivity detection and bilingual Marathi & English nutritional analysis.
+                    </p>
+                </div>
+                <ul class="footer-nav">
+                    <li><a href="{{ url_for('welcome') }}">Home</a></li>
+                    <li><a href="{{ url_for('home') }}">Scanner</a></li>
+                    <li><a href="{{ url_for('foods_guide') }}">Food Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 AI Based Food & Kolhapuri Vegetable Detection. All rights reserved.</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">
+                    <i class="fa-solid fa-heart-pulse" style="color: #ef4444;"></i> Reference nutritional values per 100g portion (ICMR NIN & USDA guidelines).
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

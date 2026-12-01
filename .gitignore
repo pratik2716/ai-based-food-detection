@@ -1,0 +1,35 @@
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+env/
+venv/
+.venv/
+.env
+
+# Runtime database & user-generated files
+database/*.db
+database/*.sqlite*
+static/uploads/*
+!static/uploads/.gitkeep
+static/results/*
+!static/results/.gitkeep
+test_tmp.jpg
+
+# Raw/generated training datasets & training outputs
+dataset/
+dataset_cls/
+dataset_sources/
+runs/
+
+# Pretrained base weights (auto-downloaded by Ultralytics)
+yolo11n.pt
+yolo11n-cls.pt
+
+# Draft notes & IDE files
+chatgpt_full_project_guide.md
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

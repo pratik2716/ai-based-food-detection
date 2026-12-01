@@ -1,0 +1,466 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - AI Based Food & Kolhapuri Vegetable Detection{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/welcome.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="welcome-hero">
+    <div class="hero-grid">
+        <div>
+            <div class="hero-badge-pill">
+                <i class="fa-solid fa-seedling"></i> Farm Fresh Produce & Indian Cuisines
+            </div>
+            <h1 class="hero-title">
+                AI-Powered Food &amp; <br>
+                <span class="highlight-text">Kolhapuri Vegetable</span> <br>
+                Detection System
+            </h1>
+            <p class="hero-description">
+                Instantly identify rural farm vegetables (Brinjal, Drumstick, Cluster Beans, Okra, Leafy Greens) and traditional Indian dishes (Misal Pav, Pithla-Bhakri, Biryani) with automated high-sensitivity AI recognition, accompanied by bilingual Marathi and English nutritional insights upon detection.
+            </p>
+            <div class="hero-cta-group">
+                <a href="{{ url_for('home') }}" class="btn btn-primary" style="font-size: 1.05rem; padding: 0.9rem 2rem;">
+                    <i class="fa-solid fa-camera"></i> Scan Food Now
+                </a>
+                <a href="#showcase" class="btn btn-secondary" style="font-size: 1.05rem; padding: 0.9rem 1.75rem; background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.25);">
+                    <i class="fa-solid fa-images"></i> Explore Gallery
+                </a>
+            </div>
+            <div class="hero-stats-row">
+                <div class="hero-stat">
+                    <h3>26+</h3>
+                    <p>Food &amp; Vegetable Classes</p>
+                </div>
+                <div class="hero-stat">
+                    <h3>Marathi + English</h3>
+                    <p>Bilingual Detection Results</p>
+                </div>
+                <div class="hero-stat">
+                    <h3>Always High</h3>
+                    <p>AI Detection Sensitivity</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-food-mosaic">
+            <div class="mosaic-card">
+                <img src="{{ url_for('static', filename='images/showcase/vangi.jpg') }}" alt="Farm Brinjal">
+                <div class="mosaic-caption">Farm Brinjal (वांगी)</div>
+            </div>
+            <div class="mosaic-card">
+                <img src="{{ url_for('static', filename='images/showcase/kolhapuri_misal.jpg') }}" alt="Kolhapuri Misal">
+                <div class="mosaic-caption">Kolhapuri Misal (कोल्हापुरी मिसळ)</div>
+            </div>
+            <div class="mosaic-card">
+                <img src="{{ url_for('static', filename='images/showcase/shevga.jpg') }}" alt="Drumstick">
+                <div class="mosaic-caption">Drumstick (शेवगा)</div>
+            </div>
+            <div class="mosaic-card">
+                <img src="{{ url_for('static', filename='images/showcase/pithla_bhakri.jpg') }}" alt="Pithla Bhakri">
+                <div class="mosaic-caption">Pithla Bhakri (पिठलं भाकरी)</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Food Showcase Gallery -->
+<section id="showcase">
+    <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-carrot"></i> Fresh Produce &amp; Cuisines</span>
+        <h2 class="section-title">Farm Vegetables &amp; Food Gallery</h2>
+        <p class="section-subtitle">
+            Authentic farm-grown vegetables from Kolhapuri villages and traditional Indian culinary dishes.
+        </p>
+    </div>
+
+    <!-- Interactive Cuisine Filter -->
+    <div class="food-filters">
+        <button class="filter-btn active" data-filter="all"><i class="fa-solid fa-border-all"></i> All</button>
+        <button class="filter-btn" data-filter="kolhapuri_veg"><i class="fa-solid fa-leaf"></i> Kolhapuri Farm Vegetables</button>
+        <button class="filter-btn" data-filter="indian_food"><i class="fa-solid fa-bowl-rice"></i> Traditional Dishes</button>
+        <button class="filter-btn" data-filter="leafy_greens"><i class="fa-solid fa-seedling"></i> Leafy Greens</button>
+    </div>
+
+    <!-- Food Cards Grid -->
+    <div class="food-showcase-grid">
+        <!-- 1. Vangi (Brinjal) -->
+        <div class="food-card" data-category="kolhapuri_veg">
+            <div class="food-card-img-wrap">
+                <img src="{{ url_for('static', filename='images/showcase/vangi.jpg') }}" alt="वांगी" loading="lazy">
+                <span class="fssai-indicator veg" style="position: absolute; top: 12px; left: 12px; font-size: 0.72rem; padding: 2px 7px; background: rgba(255,255,255,0.92); backdrop-filter: blur(4px); z-index: 2;">
+                    <span class="fssai-box veg" style="width: 14px; height: 14px;"><span class="fssai-dot" style="width: 6px; height: 6px;"></span></span> Pure Veg
+                </span>
+                <span class="food-cuisine-badge">Farm Fresh</span>
+            </div>
+            <div class="food-card-body">
+                <div class="food-card-title">
+                    <span>Brinjal (वांगी)</span>
+                    <span class="food-calories-badge">25 kcal</span>
+                </div>
+                <p class="food-card-desc">Famous prickly purple eggplant grown in Kolhapur farms, essential for stuffed bharli vangi and traditional spicy gravies.</p>
+                <div class="food-macro-pills">
+                    <div class="macro-item"><span class="macro-label">Protein</span><span class="macro-val">1.0g</span></div>
+                    <div class="macro-item"><span class="macro-label">Carbs</span><span class="macro-val">5.8g</span></div>
+                    <div class="macro-item"><span class="macro-label">Fat</span><span class="macro-val">0.2g</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Shevga (Drumstick) -->
+        <div class="food-card" data-category="kolhapuri_veg">
+            <div class="food-card-img-wrap">
+                <img src="{{ url_for('static', filename='images/showcase/shevga.jpg') }}" alt="शेवगा" loading="lazy">
+                <span class="fssai-indicator veg" style="position: absolute; top: 12px; left: 12px; font-size: 0.72rem; padding: 2px 7px; background: rgba(255,255,255,0.92); backdrop-filter: blur(4px); z-index: 2;">
+                    <span class="fssai-box veg" style="width: 14px; height: 14px;"><span class="fssai-dot" style="width: 6px; height: 6px;"></span></span> Pure Veg
+                </span>
+                <span class="food-cuisine-badge">Farm Pods</span>
+            </div>
+            <div class="food-card-body">
+                <div class="food-card-title">
+                    <span>Drumstick (शेवगा)</span>
+                    <span class="food-calories-badge">37 kcal</span>
+                </div>
+                <p class="food-card-desc">Freshly harvested farm moringa drumsticks, rich in Vitamin C, calcium, and minerals, widely used in curries and sambar.</p>
+                <div class="food-macro-pills">
+                    <div class="macro-item"><span class="macro-label">Protein</span><span class="macro-val">2.1g</span></div>
+                    <div class="macro-item"><span class="macro-label">Carbs</span><span class="macro-val">8.5g</span></div>
+                    <div class="macro-item"><span class="macro-label">Fat</span><span class="macro-val">0.2g</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Gavar (Cluster Beans) -->
+        <div class="food-card" data-category="kolhapuri_veg">
+            <div class="food-card-img-wrap">
+                <img src="{{ url_for('static', filename='images/showcase/gavar.jpg') }}" alt="गवार" loading="lazy">
+                <span class="fssai-indicator veg" style="position: absolute; top: 12px; left: 12px; font-size: 0.72rem; padding: 2px 7px; background: rgba(255,255,255,0.92); backdrop-filter: blur(4px); z-index: 2;">
+                    <span class="fssai-box veg" style="width: 14px; height: 14px;"><span class="fssai-dot" style="width: 6px; height: 6px;"></span></span> Pure Veg
+                </span>
+                <span class="food-cuisine-badge">Farm Veg</span>
+            </div>
+            <div class="food-card-body">
+                <div class="food-card-title">
+                    <span>Cluster Beans (गवार)</span>
+                    <span class="food-calories-badge">35 kcal</span>
+                </div>
+                <p class="food-card-desc">Fresh village cluster beans, high in dietary fiber and folate, widely appreciated for blood sugar regulation and heart health.</p>
+                <div class="food-macro-pills">
+                    <div class="macro-item"><span class="macro-label">Protein</span><span class="macro-val">3.2g</span></div>
+                    <div class="macro-item"><span class="macro-label">Carbs</span><span class="macro-val">7.0g</span></div>
+                    <div class="macro-item"><span class="macro-label">Fat</span><span class="macro-val">0.3g</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Bhendi (Okra) -->
+        <div class="food-card" data-category="kolhapuri_veg">
+            <div class="food-card-img-wrap">
+                <img src="{{ url_for('static', filename='images/showcase/bhendi.jpg') }}" alt="भेंडी" loading="lazy">
+                <span class="fssai-indicator veg" style="position: absolute; top: 12px; left: 12px; font-size: 0.72rem; padding: 2px 7px; background: rgba(255,255,255,0.92); backdrop-filter: blur(4px); z-index: 2;">
+                    <span class="fssai-box veg" style="width: 14px; height: 14px;"><span class="fssai-dot" style="width: 6px; height: 6px;"></span></span> Pure Veg
+                </span>
+                <span class="food-cuisine-badge">Farm Veg</span>
+            </div>
+            <div class="food-card-body">
+                <div class="food-card-title">
+                    <span>Okra / Ladyfinger (भेंडी)</span>
+                    <span class="food-calories-badge">33 kcal</span>
+                </div>
+                <p class="food-card-desc">Tender and crisp farm okra, packed with antioxidants, Vitamin K, and soluble fiber beneficial for digestive health.</p>
+                <div class="food-macro-pills">
+                    <div class="macro-item"><span class="macro-label">Protein</span><span class="macro-val">1.9g</span></div>
+                    <div class="macro-item"><span class="macro-label">Carbs</span><span class="macro-val">7.5g</span></div>
+                    <div class="macro-item"><span class="macro-label">Fat</span><span class="macro-val">0.2g</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Kolhapuri Misal -->
+        <div class="food-card" data-category="indian_food">
+            <div class="food-card-img-wrap">
+                <img src="{{ url_for('static', filename='images/showcase/kolhapuri_misal.jpg') }}" alt="कोल्हापुरी मिसळ" loading="lazy">
+                <span class="fssai-indicator veg" style="position: absolute; top: 12px; left: 12px; font-size: 0.72rem; padding: 2px 7px; background: rgba(255,255,255,0.92); backdrop-filter: blur(4px); z-index: 2;">
+                    <span class="fssai-box veg" style="width: 14px; height: 14px;"><span class="fssai-dot" style="width: 6px; height: 6px;"></span></span> Pure Veg
+                </span>
+                <span class="food-cuisine-badge">Kolhapuri Special</span>
+            </div>
+            <div class="food-card-body">
+                <div class="food-card-title">
+                    <span>Kolhapuri Misal (कोल्हापुरी मिसळ)</span>
+                    <span class="food-calories-badge">240 kcal</span>
+                </div>
+                <p class="food-card-desc">Sprouted moth bean curry topped with spicy rassa, crispy farsan, chopped onions, lemon, and paired with soft pav.</p>
+                <div class="food-macro-pills">
+                    <div class="macro-item"><span class="macro-label">Protein</span><span class="macro-val">8.5g</span></div>
+                    <div class="macro-item"><span class="macro-label">Carbs</span><span class="macro-val">32.0g</span></div>
+                    <div class="macro-item"><span class="macro-label">Fat</span><span class="macro-val">9.0g</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Pithla Bhakri -->
+        <div class="food-card" data-category="indian_food">
+            <div class="food-card-img-wrap">
+                <img src="{{ url_for('static', filename='images/showcase/pithla_bhakri.jpg') }}" alt="पिठलं भाकरी" loading="lazy">
+                <span class="fssai-indicator veg" style="position: absolute; top: 12px; left: 12px; font-size: 0.72rem; padding: 2px 7px; background: rgba(255,255,255,0.92); backdrop-filter: blur(4px); z-index: 2;">
+                    <span class="fssai-box veg" style="width: 14px; height: 14px;"><span class="fssai-dot" style="width: 6px; height: 6px;"></span></span> Pure Veg
+                </span>
+                <span class="food-cuisine-badge">Village Classic</span>
+            </div>
+            <div class="food-card-body">
+                <div class="food-card-title">
+                    <span>Pithla Bhakri (पिठलं भाकरी)</span>
+                    <span class="food-calories-badge">195 kcal</span>
+                </div>
+                <p class="food-card-desc">Warm gram flour porridge paired with rustic jowar or bajra bhakri, thecha, and fresh onion – the hearty staple of farmers.</p>
+                <div class="food-macro-pills">
+                    <div class="macro-item"><span class="macro-label">Protein</span><span class="macro-val">6.8g</span></div>
+                    <div class="macro-item"><span class="macro-label">Carbs</span><span class="macro-val">34.0g</span></div>
+                    <div class="macro-item"><span class="macro-label">Fat</span><span class="macro-val">3.8g</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Methi (Fenugreek) -->
+        <div class="food-card" data-category="leafy_greens">
+            <div class="food-card-img-wrap">
+                <img src="{{ url_for('static', filename='images/showcase/methi.jpg') }}" alt="मेथी" loading="lazy">
+                <span class="fssai-indicator veg" style="position: absolute; top: 12px; left: 12px; font-size: 0.72rem; padding: 2px 7px; background: rgba(255,255,255,0.92); backdrop-filter: blur(4px); z-index: 2;">
+                    <span class="fssai-box veg" style="width: 14px; height: 14px;"><span class="fssai-dot" style="width: 6px; height: 6px;"></span></span> Pure Veg
+                </span>
+                <span class="food-cuisine-badge">Farm Greens</span>
+            </div>
+            <div class="food-card-body">
+                <div class="food-card-title">
+                    <span>Fenugreek Leaves (मेथी)</span>
+                    <span class="food-calories-badge">49 kcal</span>
+                </div>
+                <p class="food-card-desc">Freshly cropped farm fenugreek leaves, packed with iron, protein, and compounds supporting glucose regulation.</p>
+                <div class="food-macro-pills">
+                    <div class="macro-item"><span class="macro-label">Protein</span><span class="macro-val">4.4g</span></div>
+                    <div class="macro-item"><span class="macro-label">Carbs</span><span class="macro-val">6.0g</span></div>
+                    <div class="macro-item"><span class="macro-label">Fat</span><span class="macro-val">0.9g</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. Palak (Spinach) -->
+        <div class="food-card" data-category="leafy_greens">
+            <div class="food-card-img-wrap">
+                <img src="{{ url_for('static', filename='images/showcase/palak.jpg') }}" alt="पालक" loading="lazy">
+                <span class="fssai-indicator veg" style="position: absolute; top: 12px; left: 12px; font-size: 0.72rem; padding: 2px 7px; background: rgba(255,255,255,0.92); backdrop-filter: blur(4px); z-index: 2;">
+                    <span class="fssai-box veg" style="width: 14px; height: 14px;"><span class="fssai-dot" style="width: 6px; height: 6px;"></span></span> Pure Veg
+                </span>
+                <span class="food-cuisine-badge">Fresh Greens</span>
+            </div>
+            <div class="food-card-body">
+                <div class="food-card-title">
+                    <span>Spinach (पालक)</span>
+                    <span class="food-calories-badge">23 kcal</span>
+                </div>
+                <p class="food-card-desc">Vibrant green spinach leaves rich in iron, lutein, and Vitamin A, vital for healthy vision and cellular vitality.</p>
+                <div class="food-macro-pills">
+                    <div class="macro-item"><span class="macro-label">Protein</span><span class="macro-val">2.9g</span></div>
+                    <div class="macro-item"><span class="macro-label">Carbs</span><span class="macro-val">3.6g</span></div>
+                    <div class="macro-item"><span class="macro-label">Fat</span><span class="macro-val">0.4g</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. Vada Pav -->
+        <div class="food-card" data-category="indian_food">
+            <div class="food-card-img-wrap">
+                <img src="{{ url_for('static', filename='images/showcase/vada_pav.jpg') }}" alt="वडा पाव" loading="lazy">
+                <span class="fssai-indicator veg" style="position: absolute; top: 12px; left: 12px; font-size: 0.72rem; padding: 2px 7px; background: rgba(255,255,255,0.92); backdrop-filter: blur(4px); z-index: 2;">
+                    <span class="fssai-box veg" style="width: 14px; height: 14px;"><span class="fssai-dot" style="width: 6px; height: 6px;"></span></span> Pure Veg
+                </span>
+                <span class="food-cuisine-badge">Street Food</span>
+            </div>
+            <div class="food-card-body">
+                <div class="food-card-title">
+                    <span>Vada Pav (वडा पाव)</span>
+                    <span class="food-calories-badge">285 kcal</span>
+                </div>
+                <p class="food-card-desc">Spiced mashed potato dumpling batter-fried in gram flour, served inside a soft bread bun with spicy garlic chutney.</p>
+                <div class="food-macro-pills">
+                    <div class="macro-item"><span class="macro-label">Protein</span><span class="macro-val">5.5g</span></div>
+                    <div class="macro-item"><span class="macro-label">Carbs</span><span class="macro-val">42.0g</span></div>
+                    <div class="macro-item"><span class="macro-label">Fat</span><span class="macro-val">11.0g</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. Kanda Poha -->
+        <div class="food-card" data-category="indian_food">
+            <div class="food-card-img-wrap">
+                <img src="{{ url_for('static', filename='images/showcase/poha.jpg') }}" alt="कांदा पोहे" loading="lazy">
+                <span class="fssai-indicator veg" style="position: absolute; top: 12px; left: 12px; font-size: 0.72rem; padding: 2px 7px; background: rgba(255,255,255,0.92); backdrop-filter: blur(4px); z-index: 2;">
+                    <span class="fssai-box veg" style="width: 14px; height: 14px;"><span class="fssai-dot" style="width: 6px; height: 6px;"></span></span> Pure Veg
+                </span>
+                <span class="food-cuisine-badge">Breakfast</span>
+            </div>
+            <div class="food-card-body">
+                <div class="food-card-title">
+                    <span>Kanda Poha (कांदा पोहे)</span>
+                    <span class="food-calories-badge">180 kcal</span>
+                </div>
+                <p class="food-card-desc">Fluffy flattened rice cooked with onions, roasted peanuts, curry leaves, mustard seeds, and topped with fresh coriander.</p>
+                <div class="food-macro-pills">
+                    <div class="macro-item"><span class="macro-label">Protein</span><span class="macro-val">3.8g</span></div>
+                    <div class="macro-item"><span class="macro-label">Carbs</span><span class="macro-val">32.5g</span></div>
+                    <div class="macro-item"><span class="macro-label">Fat</span><span class="macro-val">4.2g</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11. Dodka (Ridge Gourd) -->
+        <div class="food-card" data-category="kolhapuri_veg">
+            <div class="food-card-img-wrap">
+                <img src="{{ url_for('static', filename='images/showcase/dodka.jpg') }}" alt="दोडका" loading="lazy">
+                <span class="fssai-indicator veg" style="position: absolute; top: 12px; left: 12px; font-size: 0.72rem; padding: 2px 7px; background: rgba(255,255,255,0.92); backdrop-filter: blur(4px); z-index: 2;">
+                    <span class="fssai-box veg" style="width: 14px; height: 14px;"><span class="fssai-dot" style="width: 6px; height: 6px;"></span></span> Pure Veg
+                </span>
+                <span class="food-cuisine-badge">Farm Veg</span>
+            </div>
+            <div class="food-card-body">
+                <div class="food-card-title">
+                    <span>Ridge Gourd (दोडका)</span>
+                    <span class="food-calories-badge">20 kcal</span>
+                </div>
+                <p class="food-card-desc">Cooling and hydrating ribbed gourd, low in calories, gentle on the digestive tract, and beneficial for natural detox.</p>
+                <div class="food-macro-pills">
+                    <div class="macro-item"><span class="macro-label">Protein</span><span class="macro-val">1.2g</span></div>
+                    <div class="macro-item"><span class="macro-label">Carbs</span><span class="macro-val">4.3g</span></div>
+                    <div class="macro-item"><span class="macro-label">Fat</span><span class="macro-val">0.1g</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 12. Dum Biryani (Non-Veg) -->
+        <div class="food-card" data-category="indian_food">
+            <div class="food-card-img-wrap">
+                <img src="{{ url_for('static', filename='images/showcase/biryani.jpg') }}" alt="दम बिर्याणी" loading="lazy">
+                <span class="fssai-indicator nonveg" style="position: absolute; top: 12px; left: 12px; font-size: 0.72rem; padding: 2px 7px; background: rgba(255,255,255,0.92); backdrop-filter: blur(4px); z-index: 2;">
+                    <span class="fssai-box nonveg" style="width: 14px; height: 14px;"><span class="fssai-dot" style="width: 6px; height: 6px;"></span></span> Non-Veg
+                </span>
+                <span class="food-cuisine-badge" style="background: rgba(185, 28, 28, 0.85);">Shahi Non-Veg</span>
+            </div>
+            <div class="food-card-body">
+                <div class="food-card-title">
+                    <span>Chicken Dum Biryani (दम बिर्याणी)</span>
+                    <span class="food-calories-badge">180 kcal</span>
+                </div>
+                <p class="food-card-desc">Aromatic long-grain basmati rice cooked with marinated chicken/meat pieces, saffron, pure ghee, caramelized onions, and whole warming spices.</p>
+                <div class="food-macro-pills">
+                    <div class="macro-item"><span class="macro-label">Protein</span><span class="macro-val">6.5g</span></div>
+                    <div class="macro-item"><span class="macro-label">Carbs</span><span class="macro-val">25.0g</span></div>
+                    <div class="macro-item"><span class="macro-label">Fat</span><span class="macro-val">7.0g</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 13. Tambada Rassa (Kolhapuri Non-Veg) -->
+        <div class="food-card" data-category="indian_food">
+            <div class="food-card-img-wrap">
+                <img src="{{ url_for('static', filename='images/showcase/tambada_rassa.jpg') }}" alt="तांबडा रस्सा" loading="lazy">
+                <span class="fssai-indicator nonveg" style="position: absolute; top: 12px; left: 12px; font-size: 0.72rem; padding: 2px 7px; background: rgba(255,255,255,0.92); backdrop-filter: blur(4px); z-index: 2;">
+                    <span class="fssai-box nonveg" style="width: 14px; height: 14px;"><span class="fssai-dot" style="width: 6px; height: 6px;"></span></span> Non-Veg
+                </span>
+                <span class="food-cuisine-badge" style="background: rgba(185, 28, 28, 0.85);">Kolhapuri Non-Veg</span>
+            </div>
+            <div class="food-card-body">
+                <div class="food-card-title">
+                    <span>Tambada Rassa (तांबडा रस्सा)</span>
+                    <span class="food-calories-badge">145 kcal</span>
+                </div>
+                <p class="food-card-desc">Kolhapur's iconic fiery red broth made with mutton/chicken bone stock, spicy lavangi chillies, garlic, and special rassa masala.</p>
+                <div class="food-macro-pills">
+                    <div class="macro-item"><span class="macro-label">Protein</span><span class="macro-val">12.5g</span></div>
+                    <div class="macro-item"><span class="macro-label">Carbs</span><span class="macro-val">4.0g</span></div>
+                    <div class="macro-item"><span class="macro-label">Fat</span><span class="macro-val">8.5g</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 14. Pandhra Rassa (Kolhapuri Non-Veg) -->
+        <div class="food-card" data-category="indian_food">
+            <div class="food-card-img-wrap">
+                <img src="{{ url_for('static', filename='images/showcase/pandhra_rassa.jpg') }}" alt="पांढरा रस्सा" loading="lazy">
+                <span class="fssai-indicator nonveg" style="position: absolute; top: 12px; left: 12px; font-size: 0.72rem; padding: 2px 7px; background: rgba(255,255,255,0.92); backdrop-filter: blur(4px); z-index: 2;">
+                    <span class="fssai-box nonveg" style="width: 14px; height: 14px;"><span class="fssai-dot" style="width: 6px; height: 6px;"></span></span> Non-Veg
+                </span>
+                <span class="food-cuisine-badge" style="background: rgba(185, 28, 28, 0.85);">Kolhapuri Non-Veg</span>
+            </div>
+            <div class="food-card-body">
+                <div class="food-card-title">
+                    <span>Pandhra Rassa (पांढरा रस्सा)</span>
+                    <span class="food-calories-badge">120 kcal</span>
+                </div>
+                <p class="food-card-desc">Soothing, aromatic white broth cooked with rich coconut milk, stock, white sesame, poppy seeds, and whole warming spices.</p>
+                <div class="food-macro-pills">
+                    <div class="macro-item"><span class="macro-label">Protein</span><span class="macro-val">8.0g</span></div>
+                    <div class="macro-item"><span class="macro-label">Carbs</span><span class="macro-val">5.5g</span></div>
+                    <div class="macro-item"><span class="macro-label">Fat</span><span class="macro-val">7.2g</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Feature Capabilities -->
+<section style="margin-bottom: 4rem;">
+    <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-wand-magic-sparkles"></i> System Features</span>
+        <h2 class="section-title">Designed for Rural, Farm &amp; Culinary Precision</h2>
+        <p class="section-subtitle">
+            Engineered with automated high sensitivity and bilingual Marathi &amp; English reporting upon detection.
+        </p>
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-box">
+            <div class="feature-icon-wrap"><i class="fa-solid fa-bolt"></i></div>
+            <h3 class="feature-title">Always High Sensitivity</h3>
+            <p class="feature-text">
+                Permanently tuned high-sensitivity detection ensures vegetables under farm shade or outdoor lighting are never missed.
+            </p>
+        </div>
+
+        <div class="feature-box">
+            <div class="feature-icon-wrap"><i class="fa-solid fa-language"></i></div>
+            <h3 class="feature-title">Bilingual Detection Output</h3>
+            <p class="feature-text">
+                When items are detected, their names, categories, and health tips are displayed and spoken in both Marathi (मराठी) and English.
+            </p>
+        </div>
+
+        <div class="feature-box">
+            <div class="feature-icon-wrap"><i class="fa-solid fa-wheat-awn"></i></div>
+            <h3 class="feature-title">Kolhapuri Farm Classification</h3>
+            <p class="feature-text">
+                Detailed recognition for regional vegetables including Brinjal, Drumstick, Cluster Beans, Okra, Ridge Gourd, and Bitter Gourd.
+            </p>
+        </div>
+
+        <div class="feature-box">
+            <div class="feature-icon-wrap"><i class="fa-solid fa-heart-pulse"></i></div>
+            <h3 class="feature-title">Nutritional Analytics</h3>
+            <p class="feature-text">
+                Standard reference metrics per 100g portion for calories, proteins, carbohydrates, fats, and dietary fiber.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Bottom CTA Banner -->
+<div class="bottom-cta-banner">
+    <h2>Scan Your Farm Produce or Meal Today</h2>
+    <p>Upload a photo or take a live picture to detect vegetables and dishes with instant Marathi and English reporting.</p>
+    <a href="{{ url_for('home') }}" class="btn btn-white">
+        <i class="fa-solid fa-arrow-right"></i> Launch Food Scanner
+    </a>
+</div>
+{% endblock %}

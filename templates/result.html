@@ -1,0 +1,463 @@
+{% extends "base.html" %}
+
+{% block title %}Detection Results - AI Based Food Detection{% endblock %}
+
+{% block content %}
+<div style="max-width: 1100px; margin: 0 auto;">
+    <!-- Top Result Header -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+        <div>
+            <span class="badge badge-success" style="font-size: 0.85rem; padding: 0.4rem 0.9rem; margin-bottom: 0.5rem;">
+                <i class="fa-solid fa-circle-check"></i> Analysis Complete
+            </span>
+            <h1 style="font-size: 2.25rem; font-weight: 800; color: var(--dark);">
+                Detection Results
+            </h1>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+                Scan ID: <strong style="color: var(--dark);">#{{ record_id }}</strong> &bull; Timestamp: {{ timestamp }}
+            </p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button onclick="speakAllDetections()" class="btn btn-primary" style="background: #059669; border-color: #059669;">
+                <i class="fa-solid fa-volume-high"></i> Listen in Marathi (मराठीत ऐका)
+            </button>
+            <a href="{{ url_for('home') }}" class="btn btn-secondary">
+                <i class="fa-solid fa-camera"></i> Scan Another
+            </a>
+            <button onclick="window.print()" class="btn btn-secondary">
+                <i class="fa-solid fa-print"></i> Print Report
+            </button>
+        </div>
+    </div>
+
+    <!-- Marathi Detection Notification & Voice Banner -->
+    <div style="
+        background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+        border: 1px solid #a7f3d0;
+        border-radius: var(--radius-md);
+        padding: 1.25rem 1.5rem;
+        margin-bottom: 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+        box-shadow: var(--shadow-sm);
+    ">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <div style="
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                background: #10b981;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.5rem;
+                box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+            ">
+                <i class="fa-solid fa-bullhorn"></i>
+            </div>
+            <div>
+                <div style="font-size: 0.85rem; font-weight: 700; color: #047857; text-transform: uppercase; letter-spacing: 0.5px;">
+                    ओळखलेले खाद्यपदार्थ व आहार प्रकार (Detected Items &amp; Diet)
+                </div>
+                <div style="font-size: 1.25rem; font-weight: 800; color: #064e3b; margin-top: 0.25rem; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;">
+                    {% if items %}
+                        {% for item in items %}
+                        <span style="background: white; border: 1px solid #a7f3d0; padding: 0.35rem 0.85rem; border-radius: var(--radius-sm); color: #047857; font-size: 1.15rem; display: inline-flex; align-items: center; gap: 0.6rem;">
+                            {% if item.diet_type == 'non_veg' or (item.nutrition and item.nutrition.diet_type == 'non_veg') %}
+                            <span class="fssai-box nonveg" style="width: 16px; height: 16px;"><span class="fssai-dot" style="width: 8px; height: 8px;"></span></span>
+                            {% else %}
+                            <span class="fssai-box veg" style="width: 16px; height: 16px;"><span class="fssai-dot" style="width: 8px; height: 8px;"></span></span>
+                            {% endif %}
+                            <strong>{{ item.name_mr if item.name_mr else item.name }}</strong>
+                            <small style="font-size: 0.85rem; color: #059669; font-weight: 600;">({{ item.name }})</small>
+                            <span class="badge" style="font-size: 0.75rem; padding: 0.15rem 0.5rem; {% if item.diet_type == 'non_veg' or (item.nutrition and item.nutrition.diet_type == 'non_veg') %}background: #fee2e2; color: #991b1b;{% else %}background: #dcfce7; color: #166534;{% endif %}">
+                                {% if item.diet_type == 'non_veg' or (item.nutrition and item.nutrition.diet_type == 'non_veg') %}
+                                मांसाहारी (Non-Veg)
+                                {% else %}
+                                शाकाहारी (Pure Veg)
+                                {% endif %}
+                            </span>
+                        </span>
+                        {% endfor %}
+                    {% else %}
+                        <span>कोणताही घटक स्पष्ट ओळखला नाही. (No item identified)</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        {% if items %}
+        <button type="button" onclick="speakAllDetections()" class="btn btn-sm btn-primary" style="background: #10b981; border: none; padding: 0.6rem 1.25rem; font-weight: 700;">
+            <i class="fa-solid fa-circle-play"></i> ऐका / Play Voice
+        </button>
+        {% endif %}
+    </div>
+
+    <!-- Nutritional Overview Metrics Cards -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
+        <div class="card" style="padding: 1.25rem; text-align: center; border-left: 4px solid var(--primary);">
+            <div style="font-size: 0.8rem; color: var(--text-light); text-transform: uppercase; font-weight: 700;">Detected Items</div>
+            <div style="font-size: 2.25rem; font-weight: 800; color: var(--dark); margin: 0.25rem 0;">{{ total_items }}</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Unique Objects</div>
+        </div>
+
+        <div class="card" style="padding: 1.25rem; text-align: center; border-left: 4px solid #f59e0b;">
+            <div style="font-size: 0.8rem; color: var(--text-light); text-transform: uppercase; font-weight: 700;">Reference Calories</div>
+            <div style="font-size: 2.25rem; font-weight: 800; color: #f59e0b; margin: 0.25rem 0;">{{ total_calories }}</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">kcal / 100g basis</div>
+        </div>
+
+        <div class="card" style="padding: 1.25rem; text-align: center; border-left: 4px solid #3b82f6;">
+            <div style="font-size: 0.8rem; color: var(--text-light); text-transform: uppercase; font-weight: 700;">Total Protein</div>
+            <div style="font-size: 2.25rem; font-weight: 800; color: #3b82f6; margin: 0.25rem 0;">{{ total_protein }}g</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Muscle &amp; Strength</div>
+        </div>
+
+        <div class="card" style="padding: 1.25rem; text-align: center; border-left: 4px solid #10b981;">
+            <div style="font-size: 0.8rem; color: var(--text-light); text-transform: uppercase; font-weight: 700;">Carbohydrates</div>
+            <div style="font-size: 2.25rem; font-weight: 800; color: #10b981; margin: 0.25rem 0;">{{ total_carbs }}g</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Body Energy</div>
+        </div>
+
+        <div class="card" style="padding: 1.25rem; text-align: center; border-left: 4px solid #ec4899;">
+            <div style="font-size: 0.8rem; color: var(--text-light); text-transform: uppercase; font-weight: 700;">Total Fat</div>
+            <div style="font-size: 2.25rem; font-weight: 800; color: #ec4899; margin: 0.25rem 0;">{{ total_fat }}g</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Essential Lipids</div>
+        </div>
+    </div>
+
+    <!-- Visual Comparison: Original vs AI Bounding Box Detection -->
+    <div class="card" style="margin-bottom: 2.5rem; padding: 1.5rem;">
+        <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--dark); margin-bottom: 1.25rem;">
+            <i class="fa-solid fa-layer-group" style="color: var(--primary);"></i> Visual Detection Comparison
+        </h3>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+            <!-- AI Bounding Box Result -->
+            <div style="background: #0f172a; border-radius: var(--radius-md); overflow: hidden; padding: 0.75rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; color: white; padding: 0 0.5rem;">
+                    <span style="font-size: 0.85rem; font-weight: 700; color: #38bdf8;">
+                        <i class="fa-solid fa-draw-polygon"></i> AI Detection Result (Veg/Non-Veg + Bilingual Boxes)
+                    </span>
+                    <span class="badge" style="background: rgba(56, 189, 248, 0.2); color: #38bdf8; font-size: 0.75rem;">
+                        {{ total_items }} items
+                    </span>
+                </div>
+                <div style="width: 100%; height: 380px; display: flex; align-items: center; justify-content: center; background: #000; border-radius: var(--radius-sm); overflow: hidden;">
+                    <img src="{{ url_for('static', filename='results/' + result_image) }}" alt="AI Detected Food" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                </div>
+            </div>
+
+            <!-- Original Image -->
+            <div style="background: #f1f5f9; border-radius: var(--radius-md); overflow: hidden; padding: 0.75rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; padding: 0 0.5rem;">
+                    <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-main);">
+                        <i class="fa-solid fa-image"></i> Original Upload
+                    </span>
+                    <span class="badge badge-secondary" style="font-size: 0.75rem;">Source Photo</span>
+                </div>
+                <div style="width: 100%; height: 380px; display: flex; align-items: center; justify-content: center; background: #e2e8f0; border-radius: var(--radius-sm); overflow: hidden;">
+                    <img src="{{ url_for('static', filename='uploads/' + original_image) }}" alt="Original Uploaded Food" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detected Food Items Table & Nutrition Details -->
+    <div class="card" style="margin-bottom: 2.5rem;">
+        <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--dark); margin-bottom: 1.5rem;">
+            <i class="fa-solid fa-list-check" style="color: var(--secondary);"></i> Identified Items, Diet &amp; Ingredients
+        </h3>
+
+        {% if items %}
+        <div style="display: flex; flex-direction: column; gap: 1.75rem;">
+            {% for item in items %}
+            <div style="
+                border: 1px solid var(--border);
+                border-radius: var(--radius-md);
+                padding: 1.5rem;
+                background: #ffffff;
+                transition: var(--transition);
+                box-shadow: var(--shadow-sm);
+            ">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <div style="
+                            width: 52px;
+                            height: 52px;
+                            border-radius: var(--radius-sm);
+                            background: {% if item.diet_type == 'non_veg' or (item.nutrition and item.nutrition.diet_type == 'non_veg') %}#fee2e2{% else %}var(--primary-light){% endif %};
+                            color: {% if item.diet_type == 'non_veg' or (item.nutrition and item.nutrition.diet_type == 'non_veg') %}#b91c1c{% else %}var(--primary){% endif %};
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-size: 1.4rem;
+                        ">
+                            <i class="fa-solid {% if item.diet_type == 'non_veg' or (item.nutrition and item.nutrition.diet_type == 'non_veg') %}fa-drumstick-bite{% else %}fa-seedling{% endif %}"></i>
+                        </div>
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+                                <h4 style="font-size: 1.45rem; font-weight: 800; color: var(--dark); margin: 0;">
+                                    {% if item.name_mr %}
+                                        <span style="color: #047857;">{{ item.name_mr }}</span>
+                                        <span style="font-size: 1.05rem; font-weight: 600; color: var(--text-muted);">({{ item.name }})</span>
+                                    {% else %}
+                                        {{ item.name }}
+                                    {% endif %}
+                                </h4>
+
+                                <!-- Veg / Non-Veg Standard FSSAI Indicator -->
+                                {% if item.diet_type == 'non_veg' or (item.nutrition and item.nutrition.diet_type == 'non_veg') %}
+                                <span class="fssai-indicator nonveg" title="Non-Vegetarian">
+                                    <span class="fssai-box nonveg"><span class="fssai-dot"></span></span>
+                                    Non-Veg (मांसाहारी)
+                                </span>
+                                {% else %}
+                                <span class="fssai-indicator veg" title="100% Pure Vegetarian">
+                                    <span class="fssai-box veg"><span class="fssai-dot"></span></span>
+                                    Pure Veg (शाकाहारी)
+                                </span>
+                                {% endif %}
+                            </div>
+
+                            <div style="font-size: 0.85rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.35rem;">
+                                <span>Count: <strong>{{ item.count }}</strong></span>
+                                &bull;
+                                <span>Confidence: <strong style="color: var(--secondary);">{{ item.confidence }}%</strong></span>
+                                &bull;
+                                <button type="button" class="btn btn-sm btn-secondary" onclick="speakSingleItem('{{ item.name_mr }}', '{{ item.name }}', '{{ item.nutrition.calories if item.nutrition else 0 }}', '{{ item.nutrition.ingredients_mr if item.nutrition else '' }}', '{{ item.diet_mr if item.diet_mr else (item.nutrition.diet_mr if item.nutrition else 'शाकाहारी') }}')" style="padding: 0.25rem 0.75rem; font-size: 0.8rem; background: #ecfdf5; color: #047857; border-color: #a7f3d0; font-weight: 600;">
+                                    <i class="fa-solid fa-volume-high"></i> घटक ऐका / Hear Ingredients
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% if item.nutrition %}
+                    <span class="badge badge-accent">
+                        {% if item.nutrition.category_mr %}{{ item.nutrition.category_mr }} &bull; {% endif %}{{ item.nutrition.category }}
+                    </span>
+                    {% endif %}
+                </div>
+
+                {% if item.nutrition %}
+                <!-- Mixed Ingredients Section (Bilingual Marathi & English) -->
+                {% if item.nutrition.ingredients_mr or item.nutrition.ingredients_en %}
+                <div style="
+                    background: #f0fdf4;
+                    border: 1px solid #bbf7d0;
+                    border-radius: var(--radius-sm);
+                    padding: 1.1rem 1.25rem;
+                    margin-bottom: 1.25rem;
+                ">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+                        <div style="font-weight: 700; color: #166534; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fa-solid fa-mortar-pestle" style="color: #15803d; font-size: 1.1rem;"></i>
+                            <span>यात वापरलेले साहित्य व घटक (Ingredients Mixed in Food):</span>
+                        </div>
+                        <span style="font-size: 0.75rem; background: #dcfce7; color: #15803d; padding: 0.2rem 0.6rem; border-radius: var(--radius-full); font-weight: 700;">
+                            Bilingual Ingredients
+                        </span>
+                    </div>
+
+                    <!-- Marathi Ingredients Badges -->
+                    {% if item.nutrition.ingredients_mr_list %}
+                    <div style="margin-bottom: 0.75rem;">
+                        <span style="font-size: 0.75rem; font-weight: 700; color: #15803d; text-transform: uppercase; display: block; margin-bottom: 0.4rem;">
+                            <i class="fa-solid fa-bowl-food" style="margin-right: 4px;"></i> मुख्य घटक (मराठी):
+                        </span>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+                            {% for ing in item.nutrition.ingredients_mr_list %}
+                            <span style="background: white; border: 1px solid #86efac; color: #14532d; font-size: 0.85rem; font-weight: 600; padding: 0.25rem 0.7rem; border-radius: var(--radius-full); box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
+                                <i class="fa-solid fa-check" style="color: #22c55e; font-size: 0.7rem; margin-right: 2px;"></i> {{ ing }}
+                            </span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- English Ingredients Badges -->
+                    {% if item.nutrition.ingredients_en_list %}
+                    <div>
+                        <span style="font-size: 0.75rem; font-weight: 700; color: #475569; text-transform: uppercase; display: block; margin-bottom: 0.4rem;">
+                            Culinary Recipe Ingredients (English):
+                        </span>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+                            {% for ing in item.nutrition.ingredients_en_list %}
+                            <span style="background: #ffffff; border: 1px solid #cbd5e1; color: #334155; font-size: 0.82rem; font-weight: 500; padding: 0.2rem 0.6rem; border-radius: var(--radius-full);">
+                                {{ ing }}
+                            </span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                <!-- Nutrition stats row -->
+                <div style="
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+                    gap: 0.75rem;
+                    background: #f8fafc;
+                    padding: 1rem;
+                    border-radius: var(--radius-sm);
+                    margin-bottom: 1rem;
+                ">
+                    <div>
+                        <span style="display: block; font-size: 0.75rem; color: var(--text-light); font-weight: 700;">Calories</span>
+                        <span style="font-size: 1.15rem; font-weight: 800; color: #f59e0b;">{{ item.nutrition.calories }} kcal</span>
+                    </div>
+                    <div>
+                        <span style="display: block; font-size: 0.75rem; color: var(--text-light); font-weight: 700;">Protein</span>
+                        <span style="font-size: 1.15rem; font-weight: 800; color: #3b82f6;">{{ item.nutrition.protein }}g</span>
+                    </div>
+                    <div>
+                        <span style="display: block; font-size: 0.75rem; color: var(--text-light); font-weight: 700;">Carbohydrates</span>
+                        <span style="font-size: 1.15rem; font-weight: 800; color: #10b981;">{{ item.nutrition.carbs }}g</span>
+                    </div>
+                    <div>
+                        <span style="display: block; font-size: 0.75rem; color: var(--text-light); font-weight: 700;">Fat</span>
+                        <span style="font-size: 1.15rem; font-weight: 800; color: #ec4899;">{{ item.nutrition.fat }}g</span>
+                    </div>
+                    {% if item.nutrition.fiber %}
+                    <div>
+                        <span style="display: block; font-size: 0.75rem; color: var(--text-light); font-weight: 700;">Fiber</span>
+                        <span style="font-size: 1.15rem; font-weight: 800; color: #8b5cf6;">{{ item.nutrition.fiber }}g</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Health Note in Marathi & English -->
+                {% if item.nutrition.health_note_mr or item.nutrition.health_note %}
+                <div style="font-size: 0.9rem; color: var(--text-main); display: flex; flex-direction: column; gap: 0.4rem; background: #fffbeb; padding: 0.9rem 1.1rem; border-radius: var(--radius-sm); border-left: 4px solid #f59e0b;">
+                    {% if item.nutrition.health_note_mr %}
+                    <div style="font-weight: 700; color: #92400e;">
+                        <i class="fa-solid fa-seedling"></i> <strong>गावरान आरोग्य माहिती:</strong> {{ item.nutrition.health_note_mr }}
+                    </div>
+                    {% endif %}
+                    {% if item.nutrition.health_note %}
+                    <div style="font-size: 0.85rem; color: #78350f;">
+                        <i class="fa-solid fa-circle-info"></i> {{ item.nutrition.health_note }}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+                {% else %}
+                <div style="color: var(--text-muted); font-size: 0.9rem; font-style: italic;">
+                    Nutritional and ingredients data for this item is currently being updated in the reference database.
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Empty State with Helpful Tips -->
+        <div style="text-align: center; padding: 3rem 1.5rem;">
+            <div style="font-size: 3rem; color: var(--text-light); margin-bottom: 1rem;">
+                <i class="fa-solid fa-plate-wheat"></i>
+            </div>
+            <h4 style="font-size: 1.25rem; font-weight: 700; color: var(--dark); margin-bottom: 0.5rem;">
+                No Items Confidently Detected
+            </h4>
+            <p style="color: var(--text-muted); font-size: 0.95rem; max-width: 520px; margin: 0 auto 1.5rem;">
+                Please ensure the vegetable or meal is clearly visible in well-lit conditions, or try another image from our sample collection.
+            </p>
+            <a href="{{ url_for('home') }}" class="btn btn-primary">
+                <i class="fa-solid fa-arrow-rotate-left"></i> Try Another Image
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Reference Disclaimer Banner -->
+    <div style="
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    ">
+        <div style="font-size: 1.5rem; color: #3b82f6; margin-top: 2px;">
+            <i class="fa-solid fa-circle-info"></i>
+        </div>
+        <div style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+            <strong style="color: var(--dark);">Reference Guideline:</strong>
+            Nutritional metrics represent reference estimates per 100g portion (based on ICMR National Institute of Nutrition &amp; USDA food data). Dietary classification adheres to standard FSSAI green (Pure Veg) and red/brown (Non-Veg) guidelines.
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Voice Speech Synthesis in Marathi for detection results, Veg/Non-Veg status & mixed ingredients
+function speakMarathiText(text) {
+    if (!('speechSynthesis' in window)) {
+        alert('Voice speech is not supported in this browser.');
+        return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    
+    // Choose Marathi voice or fallback Indian voice
+    const voices = window.speechSynthesis.getVoices();
+    const mrVoice = voices.find(v => v.lang.startsWith('mr') || v.lang.includes('marathi') || v.name.toLowerCase().includes('marathi'));
+    const hiVoice = voices.find(v => v.lang.startsWith('hi') || v.lang.includes('hindi') || v.name.toLowerCase().includes('hindi'));
+    const inVoice = voices.find(v => v.lang.includes('IN') || v.lang.includes('in'));
+
+    if (mrVoice) {
+        utterance.voice = mrVoice;
+        utterance.lang = mrVoice.lang;
+    } else if (hiVoice) {
+        utterance.voice = hiVoice;
+        utterance.lang = 'hi-IN';
+    } else if (inVoice) {
+        utterance.voice = inVoice;
+        utterance.lang = inVoice.lang;
+    } else {
+        utterance.lang = 'mr-IN';
+    }
+
+    utterance.rate = 0.92;
+    window.speechSynthesis.speak(utterance);
+}
+
+function speakSingleItem(nameMr, nameEn, cal, ingredientsMr, dietMr) {
+    let text = nameMr 
+        ? `ओळखलेला पदार्थ ${nameMr}, इंग्रजीत ${nameEn}. `
+        : `Detected item ${nameEn}. `;
+    if (dietMr) {
+        text += `हा पदार्थ ${dietMr} आहे. `;
+    }
+    if (ingredientsMr && ingredientsMr.trim().length > 0) {
+        text += `यात वापरलेले मुख्य साहित्य व घटक: ${ingredientsMr}. `;
+    }
+    text += `अंदाजे ${cal} कॅलरीज.`;
+    speakMarathiText(text);
+}
+
+function speakAllDetections() {
+    {% if items %}
+        let speechParts = ["AI तपासणी निकाल:"];
+        {% for item in items %}
+            let part = "ओळखलेला पदार्थ {{ item.name_mr if item.name_mr else item.name }}.";
+            part += " हा पदार्थ {{ item.diet_mr if item.diet_mr else (item.nutrition.diet_mr if item.nutrition else 'शाकाहारी') }} आहे.";
+            {% if item.nutrition and item.nutrition.ingredients_mr %}
+                part += " यात वापरलेले घटक: {{ item.nutrition.ingredients_mr }}.";
+            {% endif %}
+            part += " ऊर्जा {{ item.nutrition.calories if item.nutrition else '' }} कॅलरीज.";
+            speechParts.push(part);
+        {% endfor %}
+        speakMarathiText(speechParts.join(" "));
+    {% else %}
+        speakMarathiText("कोणताही घटक स्पष्ट ओळखता आला नाही. कृपया चांगल्या प्रकाशातील फोटो अपलोड करा.");
+    {% endif %}
+}
+</script>
+{% endblock %}
