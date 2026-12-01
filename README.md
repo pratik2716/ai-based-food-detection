@@ -1,6 +1,9 @@
 # AI Based Food & Kolhapuri Vegetable Detection System
 ### (कोल्हापुरी गावरान भाज्या व भारतीय अन्न शोध प्रणाली)
 
+[![CI](https://github.com/pratik2716/ai-based-food-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/pratik2716/ai-based-food-detection/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 An advanced Computer Vision and Deep Learning web application designed to detect and recognize **Kolhapuri farm and village vegetables (गावरान भाज्या)** alongside traditional **Indian meals**, featuring **high-sensitivity multi-item detection**, **bilingual Marathi (मराठी) and English outputs**, and standardized nutritional reference calculations.
 
 ---
@@ -85,3 +88,27 @@ python evaluate.py
 - **Test Set Recall**: **76.50%**
 - **Inference Speed**: **~18.6 ms** per image on standard CPU
 - **Precision**: High accuracy across primary farm vegetables (e.g. Vangi: 99.5%, Dodka: 99.5%, Mirchi: 99.5%, Karle: 99.5%, Pithla Bhakri: 99.5%).
+
+---
+
+## 📁 Project Structure
+
+```text
+ai-based-food-detection/
+├── .github/                  # CI workflow, issue & PR templates
+├── app.py                    # Flask web server & detection pipeline
+├── prepare_dataset.py        # Multi-source dataset & visual classifier builder
+├── train.py                  # YOLOv11 object detector training script
+├── train_classifier.py       # YOLOv11-cls food classifier training script
+├── evaluate.py               # Model evaluation script
+├── nutrition.csv             # Bilingual food & nutrition reference data
+├── requirements.txt          # Python dependencies
+├── models/                   # Pre-trained YOLO & visual classifier artifacts
+├── report_diagrams/          # Architecture, DFD & UML diagrams
+├── static/                   # Stylesheets, JS & showcase images
+├── templates/                # Jinja2 HTML templates
+└── tests/                    # Automated unit, integration & E2E test suite
+```
+
+## 📄 License
+Released under the [MIT License](LICENSE).
